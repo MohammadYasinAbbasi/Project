@@ -39,10 +39,23 @@ while True:
                 payable_text = f"{payable:,} Toman"
                 print(f"║{n:^5}║{name_items[n]:^14}║{price_text:^18}║{quantity_items[n]:^14}║{payable_text:^18}║")
                 total += payable
-            tax_text = f"{total * 0.1:,} Toman"
-            total_text = f"{total * 1.1:,} Toman"
+            if total < 500000:
+                discount = 0
+            elif total < 2000000:
+                discount = 5
+            else:
+                discount = 10
+            discount_price = total * discount // 100
+            total -= discount_price
+            tax = total * 10 // 100
+            total += tax
+            discount_text = f"{discount}% (-{discount_price:,} Toman)"
+            tax_text = f"{tax:,} Toman"
+            total_text = f"{total:,} Toman"
             print("╠═════╩═══════╦══════╩══════════════════╩══════════════╩══════════════════╣")
-            print(f"║{'Tax':^13}║{tax_text:^59}║")
+            print(f"║{'Discount':^13}║{discount_text:^59}║")
+            print("╠═════════════╬═══════════════════════════════════════════════════════════╣")
+            print(f"║{'Tax (10%)':^13}║{tax_text:^59}║")
             print("╠═════════════╬═══════════════════════════════════════════════════════════╣")
             print(f"║{'Total Price':^13}║{total_text:^59}║")
             print("╚═════════════╩═══════════════════════════════════════════════════════════╝")
